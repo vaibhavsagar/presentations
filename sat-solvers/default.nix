@@ -6,7 +6,7 @@ let
     mkdir -p $out
     pandoc \
       --standalone \
-      --mathjax \
+      --math-method=mathjax \
       -t revealjs \
       -V theme:solarized \
       ${src + "/presentation.md"} \
