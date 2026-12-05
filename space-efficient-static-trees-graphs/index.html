@@ -14,10 +14,16 @@
     .reveal .sourceCode {  /* see #7635 */
       overflow: visible;
     }
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -28,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/theme/simple.css" id="theme">
 </head>
@@ -51,16 +56,19 @@ class="title-slide slide level1">
 </section>
 <section id="a-pointer-to-n-possible-locations-needs-log_2-n-bits"
 class="slide level2">
-<h2>A pointer to <span class="math inline"><em>n</em></span> possible
-locations needs <span
-class="math inline">log<sub>2</sub><em>n</em></span> bits</h2>
+<h2>A pointer to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+possible locations needs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mrow></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">\log_2 {} n</annotation></semantics></math>
+bits</h2>
 </section>
 <section
 id="data-structures-with-n-items-need-onlog_2-n-space-for-pointers"
 class="slide level2">
-<h2>Data structures with <span class="math inline"><em>n</em></span>
-items need <span
-class="math inline"><em>O</em>(<em>n</em>log<sub>2</sub><em>n</em>)</span>
+<h2>Data structures with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+items need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mrow></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n\log_2 {} n)</annotation></semantics></math>
 space for pointers!</h2>
 </section>
 <section id="the-rent-is-too-damn-high" class="slide level2">
@@ -74,8 +82,8 @@ alt="Source: The Atlantic" />
 </section>
 <section id="unlabeled-binary-trees-only-need-2n-on-bits"
 class="slide level2">
-<h2>Unlabeled binary trees only need <span
-class="math inline">2<em>n</em> + <em>o</em>(<em>n</em>)</span>
+<h2>Unlabeled binary trees only need
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>+</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2n + o(n)</annotation></semantics></math>
 bits</h2>
 </section>
 <section id="one-approach-balanced-parentheses" class="slide level2">
@@ -105,24 +113,25 @@ operations?</h2>
 </section>
 <section id="rank" class="slide level2">
 <h2>Rank</h2>
-<p><span
-class="math inline"><em>r</em><em>a</em><em>n</em><em>k</em><sub><em>e</em></sub>(<em>S</em>, <em>i</em>)</span>:
-The number of <span class="math inline"><em>e</em></span>s at or before
-index <span class="math inline"><em>i</em></span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>a</mi><mi>n</mi><msub><mi>k</mi><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">rank_e(S, i)</annotation></semantics></math>:
+The number of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math>s
+at or before index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></p>
 </section>
 <section id="select" class="slide level2">
 <h2>Select</h2>
-<p><span
-class="math inline"><em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em><sub><em>e</em></sub>(<em>S</em>, <em>i</em>)</span>:
-The index of the <span class="math inline"><em>i</em></span>th <span
-class="math inline"><em>e</em></span></p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><msub><mi>t</mi><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo>,</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">select_e(S, i)</annotation></semantics></math>:
+The index of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>th
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math></p>
 </section>
 <section id="time-complexity" class="slide level2">
 <h2>Time complexity</h2>
 <ul>
-<li><span
-class="math inline"><em>O</em>(log<sub>2</sub><em>n</em>)</span> at the
-time of writing, <span class="math inline"><em>O</em>(1)</span>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mrow></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\log_2 {} n)</annotation></semantics></math>
+at the time of writing,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>
 now!</li>
 </ul>
 </section>
@@ -163,12 +172,9 @@ Trees for All</a></li>
 <section id="level-order-binary-marked-1" class="slide level2">
 <h2>Level-order binary marked</h2>
 <ul>
-<li><span
-class="math inline"><em>l</em><em>e</em><em>f</em><em>t</em>-<em>c</em><em>h</em><em>i</em><em>l</em><em>d</em>(<em>m</em>) = 2 ⋅ <em>r</em><em>a</em><em>n</em><em>k</em>(<em>m</em>)</span></li>
-<li><span
-class="math inline"><em>r</em><em>i</em><em>g</em><em>h</em><em>t</em>-<em>c</em><em>h</em><em>i</em><em>l</em><em>d</em>(<em>m</em>) = 2 ⋅ <em>r</em><em>a</em><em>n</em><em>k</em>(<em>m</em>) + 1</span></li>
-<li><span
-class="math inline"><em>p</em><em>a</em><em>r</em><em>e</em><em>n</em><em>t</em>(<em>m</em>) = <em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em>(⌊<em>m</em>/2⌋)</span></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>f</mi><mi>t</mi><mtext mathvariant="normal">-</mtext><mi>c</mi><mi>h</mi><mi>i</mi><mi>l</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo>⋅</mo><mi>r</mi><mi>a</mi><mi>n</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">left\mbox{-}child(m) = 2 \cdot rank(m)</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>i</mi><mi>g</mi><mi>h</mi><mi>t</mi><mtext mathvariant="normal">-</mtext><mi>c</mi><mi>h</mi><mi>i</mi><mi>l</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo>⋅</mo><mi>r</mi><mi>a</mi><mi>n</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">right\mbox{-}child(m) = 2 \cdot rank(m) + 1</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">parent(m) = select(\lfloor m/2 \rfloor)</annotation></semantics></math></li>
 </ul>
 </section>
 <section id="level-order-unary-degree-sequence" class="slide level2">
@@ -178,12 +184,9 @@ class="math inline"><em>p</em><em>a</em><em>r</em><em>e</em><em>n</em><em>t</em>
 <section id="level-order-unary-degree-sequence-1" class="slide level2">
 <h2>Level-order unary degree sequence</h2>
 <ul>
-<li><span
-class="math inline"><em>f</em><em>i</em><em>r</em><em>s</em><em>t</em>-<em>c</em><em>h</em><em>i</em><em>l</em><em>d</em> = <em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em><sub>0</sub>(<em>r</em><em>a</em><em>n</em><em>k</em>(<em>m</em>)) + 1</span></li>
-<li><span
-class="math inline"><em>n</em><em>e</em><em>x</em><em>t</em>-<em>s</em><em>i</em><em>b</em><em>l</em><em>i</em><em>n</em><em>g</em> = <em>m</em> + 1</span></li>
-<li><span
-class="math inline"><em>p</em><em>a</em><em>r</em><em>e</em><em>n</em><em>t</em>(<em>m</em>) = <em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em>(<em>r</em><em>a</em><em>n</em><em>k</em><sub>0</sub>(<em>m</em>))</span></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>i</mi><mi>r</mi><mi>s</mi><mi>t</mi><mtext mathvariant="normal">-</mtext><mi>c</mi><mi>h</mi><mi>i</mi><mi>l</mi><mi>d</mi><mo>=</mo><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mi>a</mi><mi>n</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">first\mbox{-}child = select_0(rank(m)) + 1</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>e</mi><mi>x</mi><mi>t</mi><mtext mathvariant="normal">-</mtext><mi>s</mi><mi>i</mi><mi>b</mi><mi>l</mi><mi>i</mi><mi>n</mi><mi>g</mi><mo>=</mo><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">next\mbox{-}sibling = m + 1</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>a</mi><mi>r</mi><mi>e</mi><mi>n</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mi>a</mi><mi>n</mi><msub><mi>k</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">parent(m) = select(rank_0(m))</annotation></semantics></math></li>
 </ul>
 </section></section>
 <section>
@@ -202,10 +205,8 @@ class="math inline"><em>p</em><em>a</em><em>r</em><em>e</em><em>n</em><em>t</em>
 <section id="bounded-pagenumber-graphs-1" class="slide level2">
 <h2>Bounded pagenumber graphs</h2>
 <ul>
-<li><span
-class="math inline"><em>n</em><em>o</em><em>d</em><em>e</em>-<em>t</em><em>o</em>-<em>e</em><em>d</em><em>g</em><em>e</em>(<em>m</em>) = <em>r</em><em>a</em><em>n</em><em>k</em><sub>0</sub>(<em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em>(<em>m</em>) + 1)</span></li>
-<li><span
-class="math inline"><em>e</em><em>d</em><em>g</em><em>e</em>-<em>t</em><em>o</em>-<em>n</em><em>o</em><em>d</em><em>e</em>(<em>e</em>) = <em>r</em><em>a</em><em>n</em><em>k</em>(<em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em><sub>0</sub>(<em>e</em>))</span></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>o</mi><mi>d</mi><mi>e</mi><mtext mathvariant="normal">-</mtext><mi>t</mi><mi>o</mi><mtext mathvariant="normal">-</mtext><mi>e</mi><mi>d</mi><mi>g</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mi>a</mi><mi>n</mi><msub><mi>k</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">node\mbox{-}to\mbox{-}edge(m) = rank_0(select(m) + 1)</annotation></semantics></math></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>d</mi><mi>g</mi><mi>e</mi><mtext mathvariant="normal">-</mtext><mi>t</mi><mi>o</mi><mtext mathvariant="normal">-</mtext><mi>n</mi><mi>o</mi><mi>d</mi><mi>e</mi><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>r</mi><mi>a</mi><mi>n</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><msub><mi>t</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>e</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">edge\mbox{-}to\mbox{-}node(e) = rank(select_0(e))</annotation></semantics></math></li>
 </ul>
 </section></section>
 <section>

@@ -14,10 +14,16 @@
     .reveal .sourceCode {  /* see #7635 */
       overflow: visible;
     }
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -28,7 +34,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
     /* CSS for syntax highlighting */
     html { -webkit-text-size-adjust: 100%; }
     pre > code.sourceCode { white-space: pre; position: relative; }
@@ -140,8 +145,10 @@ integer)</p>
 <ul>
 <li>all possible keys are known in advance</li>
 <li>perfect hashing without gaps</li>
-<li>bijective mapping from <span class="math inline"><em>n</em></span>
-keys to <span class="math inline">1..<em>n</em></span></li>
+<li>bijective mapping from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+keys to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>.</mi><mi>.</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1..n</annotation></semantics></math></li>
 </ul>
 </section>
 <section id="pros" class="slide level2">
@@ -230,14 +237,18 @@ work</li>
 class="slide level2">
 <h2>Bitvectors supporting rank and select?</h2>
 <ul>
-<li><span
-class="math inline"><em>r</em><em>a</em><em>n</em><em>k</em>(<em>i</em>)</span>
-is the number of <span class="math inline">1</span>s at or prior to
-index <span class="math inline"><em>i</em></span> (1-indexed)</li>
-<li><span
-class="math inline"><em>s</em><em>e</em><em>l</em><em>e</em><em>c</em><em>t</em>(<em>i</em>)</span>
-is the index <span class="math inline"><em>n</em></span> where the <span
-class="math inline"><em>i</em></span>th 1 is located (1-indexed)</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>a</mi><mi>n</mi><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">rank(i)</annotation></semantics></math>
+is the number of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>s
+at or prior to index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+(1-indexed)</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>e</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">select(i)</annotation></semantics></math>
+is the index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+where the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>th
+1 is located (1-indexed)</li>
 <li>Look up “succinct data structures” for more fun with these</li>
 </ul>
 </section>
@@ -256,17 +267,22 @@ class="slide level2">
 <ol type="1">
 <li>Until we’ve reached max level or there are no more keys:
 <ol type="1">
-<li>Turn the key into a number <span
-class="math inline"><em>i</em> ∈ [0..<em>n</em>)</span></li>
-<li>Inspect <span
-class="math inline"><em>b</em><em>i</em><em>t</em><em>v</em><em>e</em><em>c</em><em>t</em><em>o</em><em>r</em>[<em>i</em>]</span>:
+<li>Turn the key into a number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mi>.</mi><mi>.</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">i ∈ [0..n)</annotation></semantics></math></li>
+<li>Inspect
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>i</mi><mi>t</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">bitvector[i]</annotation></semantics></math>:
 <ol type="1">
-<li>if <span class="math inline">0</span> and no collision: <span
-class="math inline"><em>b</em><em>i</em><em>t</em><em>v</em><em>e</em><em>c</em><em>t</em><em>o</em><em>r</em>[<em>i</em>] = 1</span></li>
-<li>if <span class="math inline">1</span>: <span
-class="math inline"><em>b</em><em>i</em><em>t</em><em>v</em><em>e</em><em>c</em><em>t</em><em>o</em><em>r</em>[<em>i</em>] = 0</span>
+<li>if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and no collision:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>i</mi><mi>t</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">bitvector[i] = 1</annotation></semantics></math></li>
+<li>if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>i</mi><mi>t</mi><mi>v</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>o</mi><mi>r</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">bitvector[i] = 0</annotation></semantics></math>
 and record collision</li>
-<li>if <span class="math inline">0</span> and collision: do nothing</li>
+<li>if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and collision: do nothing</li>
 </ol></li>
 <li>Remove non-colliding keys</li>
 </ol></li>
@@ -282,21 +298,32 @@ class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb2-1"><a 
 <section id="populating-the-bitvector" class="slide level2">
 <h2>Populating the bitvector</h2>
 <ol type="1">
-<li>Initialise two bitvectors <span
-class="math inline"><em>B</em></span> and <span
-class="math inline"><em>C</em></span> with <span
-class="math inline">0</span>s</li>
-<li>When setting an index <span class="math inline"><em>i</em></span>:
+<li>Initialise two bitvectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>s</li>
+<li>When setting an index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>:
 <ol type="1">
-<li>If <span class="math inline"><em>B</em>[<em>i</em>] ≡ 0</span> and
-<span class="math inline"><em>C</em>[<em>i</em>] ≡ 0</span> then <span
-class="math inline"><em>B</em>[<em>i</em>] = 1</span></li>
-<li>If <span class="math inline"><em>B</em>[<em>i</em>] ≡ 1</span> then
-<span class="math inline"><em>B</em>[<em>i</em>] = 0</span> and <span
-class="math inline"><em>C</em>[<em>i</em>] = 1</span></li>
-<li>If <span class="math inline"><em>B</em>[<em>i</em>] ≡ 0</span> and
-<span class="math inline"><em>C</em>[<em>i</em>] ≡ 1</span> then do
-nothing</li>
+<li>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B[i] \equiv 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C[i] \equiv 0</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B[i] = 1</annotation></semantics></math></li>
+<li>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>≡</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B[i] \equiv 1</annotation></semantics></math>
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B[i] = 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C[i] = 1</annotation></semantics></math></li>
+<li>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>≡</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B[i] \equiv 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo stretchy="false" form="postfix">]</mo><mo>≡</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C[i] \equiv 1</annotation></semantics></math>
+then do nothing</li>
 </ol></li>
 </ol>
 </section>
@@ -496,11 +523,10 @@ class="sourceCode haskell"><code class="sourceCode haskell"><span id="cb14-1"><a
 <section id="minimal-perfect-hash-table" class="slide level2">
 <h2>Minimal Perfect Hash Table</h2>
 <ol type="1">
-<li>Create a <span
-class="math inline"><em>v</em><em>a</em><em>l</em><em>u</em><em>e</em><em>s</em></span>
+<li>Create a
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><mi>e</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">values</annotation></semantics></math>
 vector</li>
-<li><span
-class="math inline"><em>v</em><em>a</em><em>l</em><em>u</em><em>e</em><em>s</em>[<em>h</em><em>a</em><em>s</em><em>h</em>(<em>k</em><em>e</em><em>y</em>)] = <em>v</em><em>a</em><em>l</em><em>u</em><em>e</em></span></li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><mi>e</mi><mi>s</mi><mo stretchy="false" form="prefix">[</mo><mi>h</mi><mi>a</mi><mi>s</mi><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mi>e</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mi>v</mi><mi>a</mi><mi>l</mi><mi>u</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">values[hash(key)] = value</annotation></semantics></math></li>
 <li>???</li>
 <li>PROFIT!!!</li>
 </ol>
